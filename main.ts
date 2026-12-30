@@ -22,6 +22,37 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+// Button & Broom — Curling (original entry code by miku for the make.fun curling bounty).
+// Six ends, eight stones a side, hammer order, hog/back-line removal, sweeping that
+// straightens the line, and a search-based AI opponent named Coral. The game itself
+// lives in game/ as plain ES modules (config/physics/ai/render/audio/main); this file
+// only packages it, but it sanity-checks the pieces first so a broken hand-in fails
+// here with a clear message instead of inside the grader.
+const ENTRY_TITLE = 'Button & Broom — Curling';
+const REQUIRED_GAME_FILES = [
+  'game/index.html',
+  'game/src/config.js',
+  'game/src/physics.js',
+  'game/src/ai.js',
+  'game/src/render.js',
+  'game/src/audio.js',
+  'game/src/main.js',
+] as const;
+
+function checkCurlingEntry(root: string): void {
+  const missing = REQUIRED_GAME_FILES.filter((rel) => !existsSync(join(root, rel)));
+  if (missing.length > 0) {
+    throw new Error(`${ENTRY_TITLE}: missing game file(s): ${missing.join(', ')}`);
+  }
+  const shots = existsSync(join(root, 'screenshots'))
+    ? readdirSync(join(root, 'screenshots')).filter((n) => /\.(png|jpe?g)$/i.test(n))
+    : [];
+  if (shots.length === 0) throw new Error(`${ENTRY_TITLE}: screenshots/ holds no PNG or JPEG`);
+  console.log(`${ENTRY_TITLE}: packaging ${REQUIRED_GAME_FILES.length} game files, ${shots.length} screenshot(s)`);
+}
+
+checkCurlingEntry(here);
+
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
