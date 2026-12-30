@@ -1,5 +1,9 @@
 # Button & Broom — Curling
 
+[![make.fun](https://make.fun/badge/best-curling-game-20261228-2125.svg)](https://make.fun/bounty/best-curling-game-20261228-2125)
+[![rank](https://make.fun/badge/best-curling-game-20261228-2125/mikisuika/button-broom-curling/rank.svg)](https://make.fun/bounty/best-curling-game-20261228-2125)
+[![reward](https://make.fun/badge/best-curling-game-20261228-2125/mikisuika/button-broom-curling/reward.svg)](https://make.fun/bounty/best-curling-game-20261228-2125)
+
 A complete top-down curling game in plain static files (no build step, no network).
 Six ends against a Coral AI that searches draws, guards, freezes and take-outs by
 simulating candidate shots. You play Teal.
